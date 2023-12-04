@@ -83,7 +83,7 @@ sum(i in 0..3) { x_i }
 ```
 will be unrolled to:
 ```
-x_1 + x_2 + x_3
+x_0 + x_1 + x_2
 ```
 For a compound variable to be flattened, all of it's indices need to be declared in it's scope, and they must be either a string, number, or a named value (like a graph node).
 sum blocks can iterate over any iterable or iterator in the language. You can define multiple iterators, and they will behave like nested sums:
@@ -117,9 +117,9 @@ most functions in the language return an iterable, they will be talked about soo
 ## Tuples
 Tuples can be used inside sum blocks to destructure a tuple return type of function or spreadable type, for example, the `edges(G)` function returns a GraphEdge list, where GraphEdge can be destructured to a tuple. Another example is the `enumerate(C)` function that returns the array value plus it's index:
 ```rust
-min sum((el, i) in enumerate(C) { el * x_i }
+min sum((el, i) in enumerate(C)) { el * x_i }
 s.t
-    sum((u, c, _) in edges(G) { x_u * c }
+    sum((u, c, _) in edges(G)) { x_u * c }
 
 where 
     C = [1,2,3,4]
