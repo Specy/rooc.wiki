@@ -20,7 +20,7 @@ array = [1,2,3] //can be an array of any primitive value
 nested = [
     [1,2,3],
     [4,5,6],
-    [7,8,9 //same as a single array, can be infinitely nested with values
+    [7,8,9] //same as a single array, can be infinitely nested with values
 ]
 graph = Graph {
     A -> [B, C], //implicitly has edge cost of 1
