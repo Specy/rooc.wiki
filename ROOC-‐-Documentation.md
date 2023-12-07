@@ -1,5 +1,9 @@
 Welcome to the ROOC documentation! 
 
+# What it is
+Rooc is a language / solver of mathematical models. Using the rooc syntax you are able to formalize a model and have the compiler automatically create a static model from constants data that you provide. The transformers will then have the job to transform the model into specific formats that can be used by the solvers to find an optimal solution. 
+
+# How to use it 
 A problem can be formulated as:
 ```
 <min/max> <expression>
@@ -38,9 +42,8 @@ A condition is in the form
 where relation can be any of `<=` `>=` `=`
 and the for iteration is an expansion rule that expands a condition in multiple conditions, it will be explained at the end
 # Expression
-This is the heart of the language
 ## Variables
-Declare variables simply by writing a variable name
+Declare variables simply by simply writing it's name
 ```rust
 x
 ```
@@ -69,13 +72,13 @@ mod function, which calculates the absolute value
 | x + y - 10 |
 ```
 ## Sum 
-This is the first interesting expression, it calculates the sum over a certain expression, and creates values which are available inside it's scope
+This is the most interesting expression, it calculates the sum over a certain expression, and creates values which are available inside it's scope by using the variables defined inside the sum iterator 
 ```rust
 sum(i in 0..5) { i }
 ```
 will be unrolled to:
 ```rust
-1 + 2 + 3 + 4
+0 + 1 + 2 + 3 + 4
 ```
 This is where compound variables are useful, by declaring the variable `i` inside the sum block, we can define a compound variable `x_i` which will be flattened to the value of `i`:
 ```rust
